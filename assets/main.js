@@ -252,7 +252,9 @@ document.querySelectorAll('.gal-play').forEach(function (btn) {
   if(!up||!past) return;
   var today=new Date(); today.setHours(0,0,0,0);
   function dateOf(li){ var m=li.querySelector('[data-date]'); return m ? new Date(m.getAttribute('data-date')+'T00:00:00') : null; }
-  Array.prototype.slice.call(up.querySelectorAll('.ev')).forEach(function(li){
+  // список анонсов идёт от поздних к ранним, поэтому обходим снизу вверх,
+  // чтобы в архиве сохранился порядок «сначала самые свежие»
+  Array.prototype.slice.call(up.querySelectorAll('.ev')).reverse().forEach(function(li){
     var d=dateOf(li); if(d && d<today){
       var b=li.querySelector('.ev-badge'); if(b) b.remove();
       if(!li.querySelector('.ev-badge-empty')){ var e=document.createElement('div'); e.className='ev-badge-empty'; li.appendChild(e); }

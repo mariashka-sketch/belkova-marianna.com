@@ -203,6 +203,7 @@ document.querySelectorAll('.gal-play').forEach(function (btn) {
   }
 
   document.querySelectorAll('.ev-media[data-media], .award-photo[data-media]').forEach(function (box) {
+    if (box.querySelector('img, video')) { box.classList.add('has-media'); return; }
     var base = box.getAttribute('data-media');
     var pics = ['webp', 'jpg', 'jpeg', 'png'];
     var vids = ['mp4', 'webm'];
